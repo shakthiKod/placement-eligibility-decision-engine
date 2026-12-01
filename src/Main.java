@@ -20,24 +20,44 @@ public class Main {
 
         Candidate candidate = new Candidate(name, percentage, backlogs, graduationYear, skills);
 
-        String[] reqSkills = { "Java", "SQL" };
+        int jobCount = scanner.nextInt();
+        Job[] jobs = new Job[jobCount];
+        for (int i = 0; i < jobCount; i++) {
+            String company = scanner.next();
+            String role = scanner.next();
+            double minPercentage = scanner.nextDouble();
+            int maxBacklogs = scanner.nextInt();
+            int reqGraduationYear = scanner.nextInt();
+            int reqSkillCount = scanner.nextInt();
+            String[] reqSkills = new String[reqSkillCount];
+            for (int j = 0; j < reqSkillCount; j++) {
+                reqSkills[j] = scanner.next();
+            }
+            jobs[i] = new Job(company, role, minPercentage, maxBacklogs, reqGraduationYear, reqSkills);
+        }
 
-        Job job = new Job("Infosys", "Java Developer", 65.0, 0, 2026, reqSkills);
+        System.out.println();
+        System.out.println("AVAILABLE JOBS");
+        for (int i = 0; i < jobs.length; i++) {
+            System.out.println((i + 1) + ". " + jobs[i].getCompany() + " - " + jobs[i].getRole());
+        }
+        int selectedJobNumber = scanner.nextInt();
+        Job selectedJob = jobs[selectedJobNumber - 1];
         System.out.println();
         System.out.println("================================");
         System.out.println("PLACEMENT ELIGIBILITY RESULT");
         System.out.println("================================");
         System.out.println();
         System.out.println("Candidate: " + candidate.getName());
-        System.out.println("Company: " + job.getCompany());
-        System.out.println("Role: " + job.getRole());
+        System.out.println("Company: " + selectedJob.getCompany());
+        System.out.println("Role: " + selectedJob.getRole());
 
         System.out.println();
 
         System.out.println();
         EligibilityChecker check = new EligibilityChecker();
 
-        boolean eligible = check.evaluate(candidate, job);
+        boolean eligible = check.evaluate(candidate, selectedJob);
 
         String res = (eligible) ? "ELIGIBLE" : "NOT ELIGIBLE";
         System.out.println("Final Result : " + res);
